@@ -1,0 +1,7 @@
+<app-header></app-header>
+<app-contacts></app-contacts>
+<app-footer></app-footer>
+<app-contacts [contacts]="contacts"></app-contacts>
+<app-contacts [contacts]="contacts" (skillSelected)="onSkillSelect($event)"></app-contacts>
+
+
