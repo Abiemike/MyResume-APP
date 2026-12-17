@@ -1,35 +1,50 @@
-
 import { Component } from '@angular/core';
-import { NavbarComponent } from './navbar.component';
-import { BannerComponent } from './banner.component';
-import { UsersComponent } from './contacts.component';
-import { ReferencesComponent } from './references.component';
-import { ResumeComponent } from "./resume.component";
+import { ResumeService } from './resume.service';
+import type { ResumeData } from './resume.service';
 
-declare var skills: any
 @Component({
   selector: 'app-root',
-  template: `
-    <app-navbar/>
-    <app-banner/>
-    <app-contacts/>
-  <app-references>
-    <app-resume>
-      ` ,
-    imports: [NavbarComponent,
-    BannerComponent,
-    UsersComponent,
-    ReferencesComponent, ResumeComponent],
+  standalone: true,
+  templateUrl: './app.component.html',
+  styleUrl: './app.component.css',
 })
 export class AppComponent {
-  name = 'Angular';
+  readonly resumeData: ResumeData;
+  readonly navigation = [
+    { label: 'About', target: 'about' },
+    { label: 'Experience', target: 'experience' },
+    { label: 'Projects', target: 'projects' },
+    { label: 'Education', target: 'education' },
+    { label: 'Skills', target: 'skills' },
+    { label: 'Contact', target: 'contact' },
+  ];
+  menuOpen = false;
 
- 
-contacts = [
-  { name: 'HTML', level: '80%' },
-  { name: 'CSS', level: '75%' },
-  { name: 'JavaScript', level: '60%' }
-];
+  constructor(private readonly resumeService: ResumeService) {
+    this.resumeData = this.resumeService.getResumeData();
+  }
 
+  closeMenu(): void {
+    this.menuOpen = false;
+  }
+
+  printResume(): void {
+    window.print();
+  }
+
+  sendMessage(event: SubmitEvent): void {
+    event.preventDefault();
+    const form = event.currentTarget;
+    if (!(form instanceof HTMLFormElement)) {
+      return;
+    }
+
+    const formData = new FormData(form);
+    const name = String(formData.get('name') ?? '').trim();
+    const email = String(formData.get('email') ?? '').trim();
+    const message = String(formData.get('message') ?? '').trim();
+    const subject = encodeURIComponent(`Portfolio enquiry from ${name}`);
+    const body = encodeURIComponent(`From: ${name} (${email})\n\n${message}`);
+    window.location.href = `mailto:${this.resumeData.contact.email}?subject=${subject}&body=${body}`;
+  }
 }
-// assignment one

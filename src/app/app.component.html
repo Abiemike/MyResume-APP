@@ -1,7 +1,266 @@
-<app-header></app-header>
-<app-contacts></app-contacts>
-<app-footer></app-footer>
-<app-contacts [contacts]="contacts"></app-contacts>
-<app-contacts [contacts]="contacts" (skillSelected)="onSkillSelect($event)"></app-contacts>
+<header class="site-header">
+  <nav class="navigation" aria-label="Main navigation">
+    <a class="brand" href="#home" (click)="closeMenu()" aria-label="Abebe Tegegne home">
+      <span class="brand-mark">AT</span>
+      <span>Abebe Tegegne</span>
+    </a>
 
+    <button
+      class="menu-toggle"
+      type="button"
+      (click)="menuOpen = !menuOpen"
+      [attr.aria-expanded]="menuOpen"
+      aria-controls="navigation-links"
+      aria-label="Toggle navigation"
+    >
+      <span></span><span></span><span></span>
+    </button>
 
+    <div class="navigation-links" [class.is-open]="menuOpen" id="navigation-links">
+      @for (item of navigation; track item.target) {
+        <a [href]="'#' + item.target" (click)="closeMenu()">{{ item.label }}</a>
+      }
+      <button class="button button-small button-outline" type="button" (click)="printResume()">
+        Save as PDF
+      </button>
+    </div>
+  </nav>
+</header>
+
+<main>
+  <section class="hero" id="home" aria-labelledby="hero-title">
+    <div class="hero-glow hero-glow-one"></div>
+    <div class="hero-glow hero-glow-two"></div>
+    <div class="hero-content">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="status-dot"></span> OPEN TO OPPORTUNITIES</p>
+        <h1 id="hero-title">Building useful<br />things for the <span>web.</span></h1>
+        <p class="hero-description">
+          I’m {{ resumeData.name }}, a {{ resumeData.title }} focused on thoughtful
+          software, data, and experiences that make a difference.
+        </p>
+        <div class="hero-actions">
+          <a class="button button-primary" href="#experience">Explore my experience <span aria-hidden="true">↗</span></a>
+          <button class="button button-quiet" type="button" (click)="printResume()">Print résumé</button>
+        </div>
+        <div class="hero-meta">
+          <span><span class="meta-icon" aria-hidden="true">⌖</span> {{ resumeData.location }}</span>
+          <span><span class="meta-icon" aria-hidden="true">☎</span> {{ resumeData.phone }}</span>
+          <a [href]="'mailto:' + resumeData.contact.email">
+            <span class="meta-icon" aria-hidden="true">✉</span> {{ resumeData.contact.email }}
+          </a>
+        </div>
+      </div>
+      <div class="portrait-wrap">
+        <div class="portrait-frame">
+          <img src="assets/profile.png" alt="Portrait of Abebe Tegegne" class="portrait" />
+        </div>
+        <div class="portrait-caption">
+          <span class="caption-line"></span>
+          <span>Developer · Educator · Problem solver</span>
+        </div>
+        <span class="portrait-spark spark-one" aria-hidden="true">✳</span>
+        <span class="portrait-spark spark-two" aria-hidden="true">✦</span>
+      </div>
+    </div>
+    <a class="scroll-cue" href="#about"><span></span> Scroll to explore</a>
+  </section>
+
+  <section class="section about-section" id="about" aria-labelledby="about-title">
+    <div class="section-heading">
+      <p class="eyebrow">A LITTLE ABOUT ME</p>
+      <h2 id="about-title">Curious by nature.<br /><span>Intentional by design.</span></h2>
+    </div>
+    <div class="about-content">
+      <p class="about-lead">{{ resumeData.summary }}</p>
+      <div class="about-note">
+        <span class="note-icon" aria-hidden="true">✳</span>
+        <p>I enjoy turning complex ideas into clear, reliable software—and helping the next generation of developers do the same.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section experience-section" id="experience" aria-labelledby="experience-title">
+    <div class="section-heading section-heading-row">
+      <div>
+        <p class="eyebrow">WHERE I’VE MADE AN IMPACT</p>
+        <h2 id="experience-title">Experience</h2>
+      </div>
+      <span class="section-count">01 — {{ resumeData.experience.length.toString().padStart(2, '0') }}</span>
+    </div>
+    <div class="experience-list">
+      @for (job of resumeData.experience; track job.company + job.role) {
+        <article class="experience-card">
+          <div class="experience-date">{{ job.duration }}</div>
+          <div class="experience-details">
+            <p class="experience-company">{{ job.company }}</p>
+            <h3>{{ job.role }}</h3>
+            <p class="experience-location">{{ job.location }}</p>
+            <ul>
+              @for (highlight of job.highlights; track highlight) {
+                <li>{{ highlight }}</li>
+              }
+            </ul>
+            <div class="tag-list">
+              @for (technology of job.technologies; track technology) {
+                <span class="tag">{{ technology }}</span>
+              }
+            </div>
+          </div>
+          <span class="experience-arrow" aria-hidden="true">↗</span>
+        </article>
+      }
+    </div>
+  </section>
+
+  <section class="section projects-section" id="projects" aria-labelledby="projects-title">
+    <div class="section-heading section-heading-row">
+      <div>
+        <p class="eyebrow">SELECTED TECHNICAL WORK</p>
+        <h2 id="projects-title">Projects</h2>
+      </div>
+      @if (resumeData.contact.github) {
+        <a class="social-link" [href]="resumeData.contact.github" target="_blank" rel="noopener noreferrer">
+          View GitHub <span aria-hidden="true">↗</span>
+        </a>
+      }
+    </div>
+    <div class="projects-grid">
+      @for (project of resumeData.projects; track project.name) {
+        <article class="project-card">
+          <div class="project-topline">
+            <span>{{ project.technologies }}</span>
+            <a [href]="project.github" target="_blank" rel="noopener noreferrer" [attr.aria-label]="'Open ' + project.name + ' on GitHub'">↗</a>
+          </div>
+          <h3>{{ project.name }}</h3>
+          <ul>
+            @for (highlight of project.highlights; track highlight) {
+              <li>{{ highlight }}</li>
+            }
+          </ul>
+        </article>
+      }
+    </div>
+  </section>
+
+  <section class="section education-section" id="education" aria-labelledby="education-title">
+    <div class="section-heading section-heading-row">
+      <div>
+        <p class="eyebrow">ALWAYS LEARNING</p>
+        <h2 id="education-title">Education</h2>
+      </div>
+      <span class="section-count">A foundation for what’s next</span>
+    </div>
+    <div class="education-grid">
+      @for (item of resumeData.education; track item.degree) {
+        <article class="education-card">
+          <span class="education-icon" aria-hidden="true">✳</span>
+          <p class="education-year">{{ item.year }}</p>
+          <h3>{{ item.degree }}</h3>
+          <p class="education-school">{{ item.institution }}</p>
+        </article>
+      }
+    </div>
+  </section>
+
+  <section class="section skills-section" id="skills" aria-labelledby="skills-title">
+    <div class="section-heading">
+      <p class="eyebrow">MY TOOLKIT</p>
+      <h2 id="skills-title">Skills &amp; strengths</h2>
+      <p class="section-intro">A practical mix of engineering, data, and people skills.</p>
+    </div>
+    <div class="skills-grid">
+      @for (skill of resumeData.skills; track skill.name) {
+        <article class="skill-card">
+          <div class="skill-label">
+            <h3>{{ skill.name }}</h3>
+            <span>{{ skill.level }}%</span>
+          </div>
+          <div class="skill-track" role="progressbar" [attr.aria-label]="skill.name" [attr.aria-valuenow]="skill.level" aria-valuemin="0" aria-valuemax="100">
+            <span [style.width.%]="skill.level"></span>
+          </div>
+        </article>
+      }
+    </div>
+  </section>
+
+  <section class="credentials-section" aria-label="Certifications and languages">
+    <div class="credentials-grid">
+      <article>
+        <p class="eyebrow">CONTINUOUS LEARNING</p>
+        <h2>Certifications</h2>
+        <ul class="credential-list">
+          @for (certification of resumeData.certifications; track certification) {
+            <li>{{ certification }}</li>
+          }
+        </ul>
+      </article>
+      <article>
+        <p class="eyebrow">LANGUAGES</p>
+        <h2>Communication</h2>
+        <div class="language-list">
+          @for (language of resumeData.languages; track language) {
+            <span>{{ language }}</span>
+          }
+        </div>
+        <p class="eyebrow additional-heading">ADDITIONAL EXPERIENCE</p>
+        <ul class="additional-list">
+          @for (item of resumeData.additionalExperience; track item) {
+            <li>{{ item }}</li>
+          }
+        </ul>
+      </article>
+    </div>
+  </section>
+
+  <section class="reference-section" aria-labelledby="reference-title">
+    <div class="reference-mark" aria-hidden="true">“</div>
+    <div class="reference-content">
+      <p class="eyebrow">KIND WORDS</p>
+      <h2 id="reference-title">A recommendation</h2>
+      <blockquote>{{ resumeData.reference.feedback }}</blockquote>
+      <div class="reference-person">
+        <img src="assets/foot.jpg" alt="" />
+        <div>
+          <strong>{{ resumeData.reference.name }}</strong>
+          <span>{{ resumeData.reference.title }}</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="contact-section" id="contact" aria-labelledby="contact-title">
+    <div class="contact-copy">
+      <p class="eyebrow">HAVE A PROJECT IN MIND?</p>
+      <h2 id="contact-title">Let’s make<br /><span>something great.</span></h2>
+      <p>I’m always happy to connect about meaningful work, good ideas, and opportunities to collaborate.</p>
+      <a class="contact-email" [href]="'mailto:' + resumeData.contact.email">{{ resumeData.contact.email }} <span aria-hidden="true">↗</span></a>
+      @if (resumeData.contact.linkedin) {
+        <a class="social-link" [href]="resumeData.contact.linkedin" target="_blank" rel="noopener noreferrer">
+          LinkedIn <span aria-hidden="true">↗</span>
+        </a>
+      }
+      @if (resumeData.contact.github) {
+        <a class="social-link" [href]="resumeData.contact.github" target="_blank" rel="noopener noreferrer">
+          GitHub <span aria-hidden="true">↗</span>
+        </a>
+      }
+    </div>
+    <form class="contact-form" (submit)="sendMessage($event)">
+      <label for="contact-name">Your name</label>
+      <input id="contact-name" name="name" type="text" autocomplete="name" placeholder="Jane Smith" required />
+      <label for="contact-email">Email address</label>
+      <input id="contact-email" name="email" type="email" autocomplete="email" placeholder="jane@example.com" required />
+      <label for="contact-message">How can I help?</label>
+      <textarea id="contact-message" name="message" rows="4" placeholder="Tell me a little about what you have in mind..." required></textarea>
+      <button class="button button-primary" type="submit">Start a conversation <span aria-hidden="true">↗</span></button>
+      <p class="form-note">Your email app will open with your message ready to send.</p>
+    </form>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <a class="brand footer-brand" href="#home"><span class="brand-mark">AT</span><span>Abebe Tegegne</span></a>
+  <p>Designed with care. © {{ resumeData.currentYear }} {{ resumeData.name }}</p>
+  <a class="back-to-top" href="#home">Back to top ↑</a>
+</footer>

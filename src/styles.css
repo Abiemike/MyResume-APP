@@ -1,130 +1,41 @@
-.carousel-item img {
-    object-fit: cover;
-    height: 400px;
-}
-.id1{
-    color: rgba(0, 0, 0, 0.886);
-    font-stretch: expanded;
-    
-}
-.id2{
-    color: hsla(266, 0%, 0.3s, 0.902);
-}
-.id3{
-    color: hsla(316, 100%, 2%, 0.902);
-    font-size: large;
-}
-h2 {
-    font-family: 'Poppins', sans-serif;
-    margin-bottom: 20px;
+* {
+  box-sizing: border-box;
 }
 
-.card {
-    border-radius: 10px;
-    border: none;
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 74px;
 }
 
-.progress-bar {
-    transition: width 1s;
+body {
+  min-width: 320px;
+  margin: 0;
+  background: #f7f8f4;
+  color: #17251f;
+  font-family: Inter, "Segoe UI", Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
 }
 
-.progress {
-    background-color: #e9ecef;
-    border-radius: 5px;
-}
-/* Navbar Styles */
-.navbar-brand {
-    font-family: 'Poppins', sans-serif;
-    font-weight: bold;
-    color: #0f4dec;
+button,
+input,
+textarea {
+  font: inherit;
 }
 
-.navbar-nav .nav-link {
-    color: rgba(255, 255, 255, 0.8);
-    font-weight: 500;
-    transition: color 0.3s;
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid #a6d75c;
+  outline-offset: 3px;
 }
 
-.navbar-nav .nav-link.active, 
-.navbar-nav .nav-link:hover {
-    color: #fff;
-}
-
-/* Hero Section Styles */
-.hero-section {
-    background-image: url('assets/bridge-background.jpg');
-    background-size: cover;
-    background-position: center;
-    min-height: 10vh;
-    padding-top: 80px; /* For Navbar Space */
-    text-align: center;
-    position: relative;
-    z-index: 1;
-}
-
-.hero-section::before {
-    content: '';
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    background-color: rgba(0, 0, 0, 0.5);
-    z-index: -1;
-}
-
-.profile-img {
-    width: 200px;
-    height: 150px;
-    border-radius: 50%;
-    background-image:url('assets/profile.png');
-    background-size: cover;
-    background-position: center;
-    border: 5px solid #1402e2;
-    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
-   }
-   .foot-img {
-    width: 200px;
-    height: 150px;
-    border-radius: 50%;
-    background-image:url('assets/foot.jpg');
-    background-size: cover;
-    background-position: center;
-    border: 5px solid #1402e2;
-    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
-   }
-
-/* In resume.component.css */
-.btn-linkedin {
-    background-color: #0077b5; /* LinkedIn blue */
-    color: white;
-    border: none;
-    padding: 10px 20px;
-    font-size: 16px;
-    cursor: pointer;
-    border-radius: 5px;
-    text-align: center;
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
   }
-  
-  .btn-linkedin:hover {
-    background-color: #005582; /* Darker LinkedIn blue on hover */
-  }
-  .card {
-    border-radius: 10px;
-  }
-  .dot {
-    height: 10px;
-    width: 10px;
-    margin: 0 3px;
-    background-color: #bbb;
-    border-radius: 50%;
-    display:flex;
-  }
-  
-  .email-time {
-    position: absolute;
-    top: 15px;
-    right: 15px;
-    font-size: 12px;
-    color: #5e08ea;
 }
