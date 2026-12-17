@@ -58,7 +58,7 @@
 .navigation-links > a {
   color: #d3dad3;
   text-decoration: none;
-  font-size: 12px;
+  font-size: 13px;
   transition: color 160ms ease;
 }
 
@@ -81,7 +81,7 @@
   border: 1px solid transparent;
   border-radius: 5px;
   font: inherit;
-  font-size: 13px;
+  font-size: 14px;
   font-weight: 650;
   text-decoration: none;
   cursor: pointer;
@@ -164,7 +164,7 @@
 .eyebrow {
   margin: 0 0 18px;
   color: #8e9b91;
-  font-size: 10px;
+  font-size: 11px;
   font-weight: 750;
   letter-spacing: 0.18em;
 }
@@ -204,7 +204,7 @@
   max-width: 485px;
   margin: 24px 0 28px;
   color: #bdc8c0;
-  font-size: 15px;
+  font-size: 17px;
   line-height: 1.8;
 }
 
@@ -229,7 +229,7 @@
   flex-wrap: wrap;
   gap: 23px;
   color: #bac5bd;
-  font-size: 12px;
+  font-size: 13px;
 }
 
 .hero-meta a {
@@ -351,7 +351,7 @@
 .about-lead {
   margin: 0;
   color: #535f57;
-  font-size: 17px;
+  font-size: 19px;
   line-height: 1.9;
 }
 
@@ -372,7 +372,7 @@
 .about-note p {
   margin: 0;
   color: #455148;
-  font-size: 13px;
+  font-size: 15px;
   line-height: 1.7;
 }
 
@@ -393,7 +393,7 @@
 .section-count {
   padding-bottom: 5px;
   color: var(--muted);
-  font-size: 11px;
+  font-size: 12px;
 }
 
 .experience-list {
@@ -416,7 +416,7 @@
 .experience-date,
 .experience-location {
   color: #7a867d;
-  font-size: 12px;
+  font-size: 13px;
 }
 
 .experience-date {
@@ -426,7 +426,7 @@
 .experience-company {
   margin: 0 0 7px;
   color: #78934f;
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 750;
   letter-spacing: 0.1em;
   text-transform: uppercase;
@@ -447,7 +447,7 @@
   margin: 0;
   padding-left: 18px;
   color: #566159;
-  font-size: 13px;
+  font-size: 15px;
   line-height: 1.8;
 }
 
@@ -467,7 +467,7 @@
   border-radius: 3px;
   background: #e4e9df;
   color: #56634f;
-  font-size: 10px;
+  font-size: 11px;
 }
 
 .experience-arrow {
@@ -503,7 +503,7 @@
   justify-content: space-between;
   gap: 12px;
   color: #78934f;
-  font-size: 9px;
+  font-size: 10px;
   font-weight: 700;
   line-height: 1.5;
   text-transform: uppercase;
@@ -517,7 +517,7 @@
 
 .project-card h3 {
   margin: 8px 0 14px;
-  font-size: 17px;
+  font-size: 19px;
   line-height: 1.35;
 }
 
@@ -525,7 +525,7 @@
   margin: 0;
   padding-left: 16px;
   color: #606a63;
-  font-size: 11px;
+  font-size: 13px;
   line-height: 1.7;
 }
 
@@ -555,7 +555,7 @@
   margin: 0;
   padding-left: 18px;
   color: #59645b;
-  font-size: 12px;
+  font-size: 14px;
   line-height: 1.75;
 }
 
@@ -575,7 +575,7 @@
   border: 1px solid #dce2d7;
   border-radius: 4px;
   background: #fff;
-  font-size: 11px;
+  font-size: 13px;
 }
 
 .additional-heading {
@@ -605,7 +605,7 @@
 .education-year {
   margin: 19px 0 8px;
   color: #7e8d75;
-  font-size: 10px;
+  font-size: 11px;
   font-weight: 700;
   letter-spacing: 0.12em;
   text-transform: uppercase;
@@ -613,14 +613,14 @@
 
 .education-card h3 {
   margin: 0;
-  font-size: 16px;
+  font-size: 18px;
   line-height: 1.5;
 }
 
 .education-school {
   margin: 9px 0 0;
   color: var(--muted);
-  font-size: 11px;
+  font-size: 13px;
   line-height: 1.6;
 }
 
@@ -631,7 +631,7 @@
 .section-intro {
   margin: 14px 0 0;
   color: var(--muted);
-  font-size: 14px;
+  font-size: 16px;
 }
 
 .skills-grid {
@@ -665,20 +665,20 @@
 
 .skill-number {
   color: #92b35f;
-  font-size: 10px;
+  font-size: 11px;
   font-weight: 800;
   letter-spacing: 0.12em;
 }
 
 .skill-level {
   color: var(--muted);
-  font-size: 11px;
+  font-size: 12px;
 }
 
 .skill-card h3 {
   min-height: 48px;
   margin: 0 0 14px;
-  font-size: 16px;
+  font-size: 18px;
   line-height: 1.45;
   letter-spacing: -0.025em;
 }
@@ -698,7 +698,7 @@
   border-radius: 3px;
   background: #f6f8f3;
   color: #64705f;
-  font-size: 9px;
+  font-size: 11px;
   line-height: 1.2;
 }
 
@@ -749,21 +749,21 @@
 
 .soft-skill-number {
   color: #92b35f;
-  font-size: 10px;
+  font-size: 11px;
   font-weight: 800;
   letter-spacing: 0.12em;
 }
 
 .soft-skill-card h4 {
   margin: 0 0 7px;
-  font-size: 14px;
+  font-size: 16px;
   letter-spacing: -0.015em;
 }
 
 .soft-skill-card p {
   margin: 0;
   color: var(--muted);
-  font-size: 11px;
+  font-size: 13px;
   line-height: 1.65;
 }
 
@@ -792,7 +792,7 @@
 .reference-content blockquote {
   margin: 21px 0 25px;
   color: #59645b;
-  font-size: 14px;
+  font-size: 16px;
   line-height: 1.9;
 }
 
@@ -816,12 +816,12 @@
 }
 
 .reference-person strong {
-  font-size: 12px;
+  font-size: 14px;
 }
 
 .reference-person span {
   color: var(--muted);
-  font-size: 10px;
+  font-size: 12px;
 }
 
 .contact-section {
