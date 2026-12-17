@@ -6,6 +6,11 @@ export interface ResumeSkill {
   technologies: string[];
 }
 
+export interface ResumeSoftSkill {
+  name: string;
+  description: string;
+}
+
 export interface ResumeExperience {
   company: string;
   role: string;
@@ -42,6 +47,7 @@ export interface ResumeData {
   experience: ResumeExperience[];
   education: ResumeEducation[];
   skills: ResumeSkill[];
+  softSkills: ResumeSoftSkill[];
   contact: {
     email: string;
     linkedin: string;
@@ -195,6 +201,18 @@ export class ResumeService {
         { name: 'Big Data & Distributed Processing', level: 74, technologies: ['Apache Spark', 'PySpark', 'Databricks'] },
         { name: 'Infrastructure as Code & Automation', level: 80, technologies: ['Terraform', 'AWS CloudFormation', 'Bash', 'PowerShell'] },
         { name: 'Software Architecture & Quality Engineering', level: 84, technologies: ['Microservices', 'Clean Architecture', 'Unit Testing', 'Integration Testing'] },
+      ],
+      softSkills: [
+        { name: 'Analytical Thinking', description: 'Analyzing complex data and identifying patterns.' },
+        { name: 'Problem-Solving', description: 'Finding effective solutions to technical challenges.' },
+        { name: 'Communication', description: 'Explaining technical concepts clearly to clients and teams.' },
+        { name: 'Teamwork & Collaboration', description: 'Working effectively with developers and stakeholders.' },
+        { name: 'Adaptability & Continuous Learning', description: 'Keeping up with evolving technologies.' },
+        { name: 'Critical Thinking', description: 'Evaluating solutions and making informed decisions.' },
+        { name: 'Time Management', description: 'Managing deadlines and multiple projects.' },
+        { name: 'Leadership & Ownership', description: 'Taking responsibility for tasks and project outcomes.' },
+        { name: 'Attention to Detail', description: 'Ensuring code quality, data accuracy, and reliability.' },
+        { name: 'Client & Stakeholder Management', description: 'Understanding requirements and maintaining professional relationships.' },
       ],
       projects: [
         {

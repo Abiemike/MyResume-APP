@@ -717,6 +717,56 @@
   background: #a7cf6b;
 }
 
+.soft-skills-heading {
+  margin-top: 68px;
+  padding-top: 45px;
+  border-top: 1px solid var(--line);
+}
+
+.soft-skills-heading h3 {
+  margin: 0;
+  font-size: 30px;
+  letter-spacing: -0.04em;
+}
+
+.soft-skills-grid {
+  margin-top: 28px;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px 14px;
+}
+
+.soft-skill-card {
+  min-height: 104px;
+  padding: 18px;
+  display: grid;
+  grid-template-columns: 38px 1fr;
+  align-items: start;
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  background: #fff;
+}
+
+.soft-skill-number {
+  color: #92b35f;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+}
+
+.soft-skill-card h4 {
+  margin: 0 0 7px;
+  font-size: 14px;
+  letter-spacing: -0.015em;
+}
+
+.soft-skill-card p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.65;
+}
+
 .reference-section {
   padding: 76px 24px;
   display: grid;
@@ -1020,6 +1070,10 @@
   .skills-grid {
     grid-template-columns: 1fr;
     gap: 7px;
+  }
+
+  .soft-skills-grid {
+    grid-template-columns: 1fr;
   }
 
   .reference-section {
