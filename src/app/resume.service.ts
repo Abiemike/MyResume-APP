@@ -3,6 +3,7 @@ import { Injectable } from '@angular/core';
 export interface ResumeSkill {
   name: string;
   level: number;
+  technologies: string[];
 }
 
 export interface ResumeExperience {
@@ -184,16 +185,16 @@ export class ResumeService {
         },
       ],
       skills: [
-        { name: 'Software Development — C#, Python, TypeScript', level: 88 },
-        { name: 'Data Engineering — Python, Pandas, SQL', level: 86 },
-        { name: 'ETL/ELT Pipeline Development — Airflow, Azure Data Factory', level: 82 },
-        { name: 'Backend Development — ASP.NET Core, REST APIs', level: 90 },
-        { name: 'Frontend Development — Angular, HTML, CSS, TypeScript', level: 82 },
-        { name: 'Database Management — SQL, Microsoft SQL Server', level: 86 },
-        { name: 'Data Integration & Automation — Python, APIs, Apache Airflow', level: 84 },
-        { name: 'Cloud Data Engineering — Microsoft Azure, Azure Data Factory', level: 78 },
-        { name: 'Data Cleaning & Transformation — Pandas, SQL', level: 88 },
-        { name: 'Version Control & Collaboration — Git, GitHub', level: 84 },
+        { name: 'Full-Stack Software Development', level: 90, technologies: ['C#', 'ASP.NET Core', 'Angular', 'TypeScript', 'JavaScript'] },
+        { name: 'Data Engineering & ETL/ELT', level: 88, technologies: ['Python', 'Pandas', 'SQL', 'Apache Airflow', 'Azure Data Factory'] },
+        { name: 'Cloud Computing & Architecture', level: 78, technologies: ['AWS', 'Microsoft Azure', 'AWS Lambda', 'Amazon S3', 'Azure Functions'] },
+        { name: 'DevOps & CI/CD', level: 82, technologies: ['GitHub Actions', 'Azure DevOps', 'Jenkins', 'CI/CD Pipelines'] },
+        { name: 'Containerization & Orchestration', level: 76, technologies: ['Docker', 'Kubernetes', 'Docker Compose'] },
+        { name: 'Database Engineering & Optimization', level: 86, technologies: ['SQL Server', 'PostgreSQL', 'MySQL', 'Query Optimization'] },
+        { name: 'Backend Engineering & API Development', level: 92, technologies: ['REST APIs', 'ASP.NET Core Web API', 'Authentication', 'JWT'] },
+        { name: 'Big Data & Distributed Processing', level: 74, technologies: ['Apache Spark', 'PySpark', 'Databricks'] },
+        { name: 'Infrastructure as Code & Automation', level: 80, technologies: ['Terraform', 'AWS CloudFormation', 'Bash', 'PowerShell'] },
+        { name: 'Software Architecture & Quality Engineering', level: 84, technologies: ['Microservices', 'Clean Architecture', 'Unit Testing', 'Integration Testing'] },
       ],
       projects: [
         {
