@@ -68,6 +68,23 @@ export class ResumeService {
       currentYear: new Date().getFullYear(),
       experience: [
         {
+          company: 'Self-employed · Upwork & Independent Clients',
+          role: 'Software Developer | Data Engineering & Automation',
+          duration: 'Apr 2026 — Present',
+          location: 'Toronto, Ontario, Canada · Remote',
+          highlights: [
+            'Designed and developed ETL pipelines using Python, Pandas, and SQL to extract, clean, transform, and load data into relational databases.',
+            'Built automated workflows using Apache Airflow to schedule and orchestrate data-processing tasks.',
+            'Used Azure Data Factory to develop and manage data integration pipelines.',
+            'Developed API-based data ingestion solutions to retrieve, process, and store data.',
+            'Created pipelines to import and transform CSV and Excel datasets into structured database tables.',
+            'Developed web scraping workflows to collect publicly accessible data and prepare it for analysis.',
+            'Performed data cleaning, validation, and transformation to improve data consistency and reliability.',
+            'Collaborated remotely with clients through Upwork and independent contracts to deliver customized data solutions.',
+          ],
+          technologies: ['Python', 'Pandas', 'SQL', 'Airflow', 'Azure Data Factory', 'ETL', 'Web scraping'],
+        },
+        {
           company: 'University of Gondar',
           role: 'Software Developer & Lecturer',
           duration: 'Oct 2018 — Aug 2024',
